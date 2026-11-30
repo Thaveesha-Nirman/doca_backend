@@ -1,6 +1,7 @@
+// Import testing and assertion modules
 const assert = require("node:assert/strict");
 const { after, before, test } = require("node:test");
-
+// Import application and utility modules for testing
 const app = require("../src/app");
 const { parseHost, parsePort } = require("../src/config/env");
 const conditions = require("../src/data/conditions");
@@ -12,6 +13,7 @@ const { isValidConditionSlug, normalizeConditionSlug } = require("../src/utils/s
 let server;
 let baseUrl;
 
+// Start a temporary server before running the tests
 before(async () => {
   await new Promise((resolve) => {
     server = app.listen(0, "127.0.0.1", () => {
@@ -22,10 +24,11 @@ before(async () => {
   });
 });
 
+// Close the server after completing all tests
 after(async () => {
   await new Promise((resolve) => server.close(resolve));
 });
-
+// Test API health status when the database is disconnected
 test("health endpoint reports a disconnected database", async () => {
   const response = await fetch(`${baseUrl}/api/v1/health`);
   const body = await response.json();
@@ -37,6 +40,7 @@ test("health endpoint reports a disconnected database", async () => {
   assert.equal(Number.isInteger(body.uptimeSeconds), true);
 });
 
+// Test whether the API information endpoint returns the correct routes
 test("API information endpoint lists the shared routes", async () => {
   const response = await fetch(`${baseUrl}/api/v1`);
   const body = await response.json();

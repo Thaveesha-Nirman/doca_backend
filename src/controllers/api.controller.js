@@ -1,4 +1,6 @@
+// Handle requests for API information
 function getApiInfo(req, res) {
+  // Return the API name, version, and available endpoints
   res.json({
     service: "DOCA API",
     version: "v1",
@@ -10,5 +12,5 @@ function getApiInfo(req, res) {
     },
   });
 }
-
+// Export the API information controller
 module.exports = { getApiInfo };
