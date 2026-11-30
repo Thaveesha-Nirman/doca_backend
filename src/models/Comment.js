@@ -1,13 +1,16 @@
+// Import the Mongoose library
 const mongoose = require("mongoose");
-
+// Define the schema for comments
 const commentSchema = new mongoose.Schema(
-  {
+  { 
+    // Reference to the post that this comment belongs to
     postId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Post",
       required: true,
       index: true,
     },
+    //reference to the parent comment(used for replies)
     parentCommentId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Comment",
